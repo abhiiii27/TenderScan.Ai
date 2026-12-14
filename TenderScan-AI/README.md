@@ -30,3 +30,7 @@ npm run dev
 cd TenderScan-AI/backend
 .\.venv\Scripts\python.exe -m pytest -v
 ```
+
+---
+
+*TenderScan.ai · Designed & Developed by Abhii*

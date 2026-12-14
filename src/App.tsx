@@ -1168,10 +1168,9 @@ export default function App() {
         )}
       </AnimatePresence>
 
-      {/* Decorative elements */}
-      <div className="fixed inset-0 pointer-events-none z-[-1] opacity-[0.03] select-none">
-        <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(#000_1px,transparent_1px)] [background-size:40px_40px]" />
-      </div>
+      <footer className="border-t border-slate-200/70 dark:border-slate-800/70 py-5 text-center text-xs text-slate-400 dark:text-slate-500">
+        TenderScan.ai &middot; Designed &amp; Developed by Abhii
+      </footer>
     </div>
   );
 }
