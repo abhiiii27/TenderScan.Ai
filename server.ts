@@ -5,8 +5,8 @@ import { createServer as createViteServer } from 'vite';
 import helmet from 'helmet';
 import cors from 'cors';
 import { rateLimit } from 'express-rate-limit';
-import { GoogleGenAI, Type } from "@google/genai";
 import dotenv from 'dotenv';
+import analyzeHandler from './api/analyze';
 
 dotenv.config();
 
@@ -44,6 +44,8 @@ async function startServer() {
     res.json({ status: 'ok' });
   });
 
+  app.use('/api', apiLimiter);
+  app.post('/api/analyze', (req: Request, res: Response) => analyzeHandler(req, res));
   app.use('/api/v1', apiRouter);
 
   // Vite integration
