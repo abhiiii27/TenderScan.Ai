@@ -1,60 +1,59 @@
 <h1 align="center">TenderScan.ai</h1>
 
 <p align="center">
-  Simplify procurement by automatically identifying and categorizing mandatory requirements from complex tender documents.
+  AI-powered Tender Intelligence &amp; Compliance Matrix platform. Extract requirements, assess compliance, and prepare your bid with confidence.
 </p>
 
 <p align="center">
-  <a href="https://github.com/DhruvPatil123/TenderScan.Ai">
-    <img alt="GitHub" src="https://img.shields.io/badge/GitHub-DhruvPatil123/TenderScan.Ai-blue?logo=github">
+  <a href="https://github.com/abhiiii27/TenderScan.Ai">
+    <img alt="GitHub" src="https://img.shields.io/badge/GitHub-abhiiii27/TenderScan.Ai-blue?logo=github">
   </a>
-  <a href="https://ai.studio/apps/3a78a438-0586-4d6f-9148-9fa918125888">
-    <img alt="Live Demo" src="https://img.shields.io/badge/Live%20Demo-AI%20Studio-brightgreen">
-  </a>
-  <img alt="Language" src="https://img.shields.io/badge/Language-TypeScript-3178c6?logo=typescript">
+  <img alt="Language" src="https://img.shields.io/badge/Language-TypeScript%20%7C%20Python-3178c6?logo=typescript">
+  <img alt="Deploy" src="https://img.shields.io/badge/Deploy-Vercel-000000?logo=vercel">
 </p>
 
 ---
 
 ## 📋 Overview
 
-**TenderScan.ai** is an intelligent procurement solution that streamlines the analysis of complex tender documents. By leveraging advanced AI capabilities, it automatically identifies, extracts, and categorizes mandatory requirements from tender documentation, saving time and reducing manual effort in the procurement process.
+**TenderScan.ai** streamlines procurement analysis by automatically extracting and categorizing requirements from complex tender PDFs, surfacing page-level evidence, and enabling fast compliance tracking and CSV/PDF reporting.
 
-### Key Benefits
-- ⚡ **Fast Analysis** - Process complex tender documents in seconds
-- 🎯 **Accurate Extraction** - Identify mandatory requirements with high precision
-- 📊 **Smart Categorization** - Automatically organize requirements by type
-- 🚀 **Easy to Use** - Intuitive interface for seamless user experience
-- 🤖 **AI-Powered** - Built with cutting-edge AI technology
-
----
-
-## 🌐 Live Demo
-
-Visit the live application: https://ai.studio/apps/3a78a438-0586-4d6f-9148-9fa918125888
+### Key Capabilities
+- **PDF Requirement Extraction** — Client-side (`pdfjs-dist`) and server-side (`PyMuPDF`) page-preserving text extraction.
+- **Smart Categorization** — Organizes requirements into Technical, Financial, Legal, and Other workstreams with priority and reasoning.
+- **Compliance Matrix & Analytics** — Interactive filtering, status tracking (`pending`, `compliant`, `exception`, `clarify`), notes, and Recharts visualizations.
+- **Secure Backend AI** — Server-side `@google/genai` (`gemini-3.5-flash` with automatic `gemini-3.5-flash-lite` failover) via Vercel Serverless Function (`/api/analyze`) or FastAPI (`TenderScan-AI/`).
+- **Export & Persistence** — Export compliance matrices to CSV, plus Firebase Auth/Firestore scan history.
 
 ---
 
-## 🛠️ Tech Stack
+## 🛠️ Repository Structure & Tech Stack
 
-- **Language**: TypeScript (99.2%)
-- **Runtime**: Node.js
-- **AI**: Powered by Gemini API
-- **Framework**: Modern web stack (Next.js recommended)
+This repository contains two editions:
+
+1. **Root App (Vercel-Ready Edition)**
+   - **Frontend:** React 19, Vite 6, TypeScript, Tailwind CSS v4, Recharts, `pdfjs-dist`
+   - **Serverless API:** Vercel Node.js Function ([api/analyze.ts](api/analyze.ts)) & Express dev server ([server.ts](server.ts))
+   - **Auth & History:** Firebase Auth & Cloud Firestore
+
+2. **`TenderScan-AI/` (Full-Stack SaaS Rebuild)**
+   - **Frontend:** Next.js 15 (App Router), TypeScript, Tailwind CSS v4
+   - **Backend:** Python 3.13, FastAPI, Pydantic v2, SQLAlchemy (PostgreSQL / SQLite), PyMuPDF, PaddleOCR fallback
+   - **Extended Modules:** Company Profile & Document Vault, Eligibility Checker (`PASS` / `FAIL` / `NEEDS_VERIFICATION`), Missing Document Detection, Source-Grounded Tender AI Assistant, and Bid Readiness PDF Report export. See [TenderScan-AI/README.md](TenderScan-AI/README.md).
 
 ---
 
-## 📦 Installation
+## 📦 Local Setup (Root App)
 
 ### Prerequisites
-- Node.js (v16 or higher)
-- npm or yarn package manager
+- Node.js v18+
+- A Google Gemini API key from [Google AI Studio](https://aistudio.google.com/)
 
-### Setup Steps
+### Steps
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/DhruvPatil123/TenderScan.Ai.git
+   git clone https://github.com/abhiiii27/TenderScan.Ai.git
    cd TenderScan.Ai
    ```
 
@@ -64,82 +63,36 @@ Visit the live application: https://ai.studio/apps/3a78a438-0586-4d6f-9148-9fa91
    ```
 
 3. **Configure Environment Variables**
-   - Open `.env.local` file
-   - Add your Gemini API key:
-     ```
-     GEMINI_API_KEY=your_api_key_here
-     ```
-   - Get your API key from [Google AI Studio](https://ai.google.dev/)
+   Create `.env` (see [.env.example](.env.example)) and set your server-side Gemini key:
+   ```env
+   GEMINI_API_KEY=your_gemini_api_key_here
+   GEMINI_MODEL=gemini-3.5-flash
+   ```
 
 4. **Run the development server**
    ```bash
    npm run dev
    ```
-
-5. **Open in browser**
-   - Navigate to `http://localhost:3000`
-   - Start analyzing tender documents!
+   Open `http://localhost:3000`.
 
 ---
 
-## 🚀 Usage
+## ▲ Deploy to Vercel
 
-1. Upload or paste your tender document
-2. Click "Analyze" to process the document
-3. Review extracted requirements
-4. Export results in your preferred format
-
----
-
-## 📋 Features
-
-- ✅ Automated requirement extraction
-- ✅ Intelligent categorization system
-- ✅ Multiple document format support
-- ✅ Real-time analysis
-- ✅ Export capabilities
-- ✅ User-friendly interface
-
----
-
-## 🤝 Contributing
-
-We welcome contributions! Here's how to get started:
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
----
-
-## 📄 License
-
-This project is open source and available under appropriate licensing. See the repository for more details.
-
----
-
-## 💬 Support & Feedback
-
-- 📧 Found a bug? Open an [Issue](https://github.com/DhruvPatil123/TenderScan.Ai/issues)
-- 💡 Have a feature suggestion? Start a [Discussion](https://github.com/DhruvPatil123/TenderScan.Ai/discussions)
-- 🌐 Visit our [Live Demo](https://ai.studio/apps/3a78a438-0586-4d6f-9148-9fa918125888)
+1. Import **https://github.com/abhiiii27/TenderScan.Ai** in [Vercel](https://vercel.com/new).
+2. Vercel automatically uses [vercel.json](vercel.json) (`npm run build` -> `dist/`, with `/api/analyze` serverless routing).
+3. Add `GEMINI_API_KEY` in **Project Settings -> Environment Variables** and deploy.
 
 ---
 
 ## 👨‍💻 Author
 
-**Dhruv Patil**
-- GitHub: [@DhruvPatil123](https://github.com/DhruvPatil123)
-- Repository: [TenderScan.Ai](https://github.com/DhruvPatil123/TenderScan.Ai)
+**Abhii**
+- GitHub: [@abhiiii27](https://github.com/abhiiii27)
+- Repository: [TenderScan.Ai](https://github.com/abhiiii27/TenderScan.Ai)
 
 ---
 
 <p align="center">
-  Made with ❤️ by Dhruv Patil
-</p>
-
-<p align="center">
-  ⭐ If you find this project helpful, please consider giving it a star!
+  TenderScan.ai · Designed &amp; Developed by Abhii
 </p>
